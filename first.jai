@@ -113,18 +113,19 @@ run_compress_png_command :: () {
 }
 run_minify_html_command :: () {
     files :: string.[
-        "breakout",
-        "card",
-        "changelog",
-        "games",
-        "index",
-        "web",
-        "worldmap",
-        "resume",
+        "public/breakout",
+        "public/card",
+        "public/changelog",
+        "public/games",
+        "public/index",
+        "public/web",
+        "public/worldmap",
+        "public/resume",
+        "public/healer/index",
     ];
     for file : files {
-        path_input  := tprint("public/%.html", file);
-        path_output := tprint("public/%.min.html", file);
+        path_input  := tprint("%.html", file);
+        path_output := tprint("%.min.html", file);
         args := string.[
             tprint("./bin/%/minhtml", OS),
             path_input,
